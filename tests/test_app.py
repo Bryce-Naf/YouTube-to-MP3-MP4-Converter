@@ -1,7 +1,7 @@
 import io
 
 from converter import create_app
-from converter.media_processing import MediaInfo
+from converter.media_processing import MediaInfo, MediaProcessingError
 
 
 def test_home_page():
@@ -17,6 +17,9 @@ def test_home_page():
     assert b'youtube-player' in response.data
     assert b'id="upload-form"' in response.data
     assert b'name="output_format"' in response.data
+    assert response.data.index(b'class="panel upload-panel"') < response.data.index(
+        b'id="youtube-panel"'
+    )
 
 
 def test_health_endpoint_checks_database():
@@ -84,6 +87,39 @@ def test_upload_rejects_unsupported_extension():
 
     assert response.status_code == 415
     assert "Supported inputs" in response.get_json()["error"]
+
+
+def test_upload_reports_media_conversion_error(monkeypatch, tmp_path):
+    app = create_app(
+        {
+            "TESTING": True,
+            "SQLALCHEMY_DATABASE_URI": "sqlite://",
+            "MEDIA_STORAGE_PATH": str(tmp_path / "jobs"),
+        }
+    )
+    monkeypatch.setattr(
+        "converter.routes.probe_media",
+        lambda path: MediaInfo(frozenset({"mp3"}), frozenset({"audio"}), 3.0),
+    )
+
+    def fail_conversion(source_path, output_path, output_format, media_info):
+        raise MediaProcessingError("Unknown encoder 'libx264'.")
+
+    monkeypatch.setattr("converter.routes.convert_media", fail_conversion)
+
+    response = app.test_client().post(
+        "/api/convert",
+        data={
+            "file": (io.BytesIO(b"source media"), "audio.mp3"),
+            "output_format": "mp4",
+        },
+        content_type="multipart/form-data",
+    )
+
+    assert response.status_code == 422
+    assert response.get_json()["error"] == (
+        "Media conversion failed: Unknown encoder 'libx264'."
+    )
 
 
 def test_upload_enforces_file_size_limit(tmp_path, monkeypatch):

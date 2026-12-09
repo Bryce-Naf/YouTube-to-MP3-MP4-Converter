@@ -123,7 +123,7 @@ def convert_upload():
         remove_job_files(job_directory)
         current_app.logger.warning("Media conversion failed: %s", error)
         return (
-            jsonify(error="Media conversion failed. Check that the input is valid and try again."),
+            jsonify(error=f"Media conversion failed: {error}"),
             422,
         )
     except (OSError, SQLAlchemyError):

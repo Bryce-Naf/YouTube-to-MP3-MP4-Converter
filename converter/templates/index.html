@@ -10,39 +10,6 @@
   </head>
   <body>
     <main class="page">
-      <section id="youtube-panel" class="panel youtube-panel">
-        <section class="url-entry-panel" aria-labelledby="page-title">
-          <p class="eyebrow">Media tools</p>
-          <h1 id="page-title">Preview a YouTube video</h1>
-          <form id="url-form">
-            <label for="media-url">YouTube URL</label>
-            <div class="url-entry">
-              <input
-                id="media-url"
-                name="url"
-                type="url"
-                inputmode="url"
-                autocomplete="url"
-                placeholder="https://www.youtube.com/watch?v=..."
-                required
-              >
-              <button type="submit">Submit URL</button>
-            </div>
-            <p id="submit-status" class="submit-status" role="status"></p>
-          </form>
-        </section>
-        <section id="video-preview" class="video-preview" aria-label="Video preview" hidden>
-          <iframe
-            id="youtube-player"
-            title="YouTube video preview"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </section>
-      </section>
-
       <section class="panel upload-panel" aria-labelledby="upload-title">
         <p class="eyebrow">Local media</p>
         <h2 id="upload-title">Upload and convert a file</h2>
@@ -77,6 +44,39 @@
           <p id="upload-status" class="submit-status" role="status"></p>
           <a id="download-link" class="download-link" hidden>Download converted file</a>
         </form>
+      </section>
+
+      <section id="youtube-panel" class="panel youtube-panel">
+        <section class="url-entry-panel" aria-labelledby="page-title">
+          <p class="eyebrow">Media tools</p>
+          <h1 id="page-title">Preview a YouTube video</h1>
+          <form id="url-form">
+            <label for="media-url">YouTube URL</label>
+            <div class="url-entry">
+              <input
+                id="media-url"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="url"
+                placeholder="https://www.youtube.com/watch?v=..."
+                required
+              >
+              <button type="submit">Submit URL</button>
+            </div>
+            <p id="submit-status" class="submit-status" role="status"></p>
+          </form>
+        </section>
+        <section id="video-preview" class="video-preview" aria-label="Video preview" hidden>
+          <iframe
+            id="youtube-player"
+            title="YouTube video preview"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </section>
       </section>
     </main>
   </body>
