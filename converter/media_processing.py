@@ -162,6 +162,8 @@ def convert_media(
                     "23",
                     "-pix_fmt",
                     "yuv420p",
+                    "-tag:v",
+                    "avc1",
                 ]
             )
         else:
@@ -186,6 +188,8 @@ def convert_media(
                     "stillimage",
                     "-pix_fmt",
                     "yuv420p",
+                    "-tag:v",
+                    "avc1",
                 ]
             )
         command.extend(["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-f", "mp4"])

@@ -50,3 +50,4 @@ def test_audio_to_mp4_adds_black_video_background(monkeypatch, tmp_path):
 
     assert "color=c=black:s=1280x720:r=30" in command
     assert "libx264" in command
+    assert command[command.index("-tag:v") + 1] == "avc1"
