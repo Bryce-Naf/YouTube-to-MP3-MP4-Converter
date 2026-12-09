@@ -17,6 +17,9 @@ def test_home_page():
     assert b'youtube-player' in response.data
     assert b'id="upload-form"' in response.data
     assert b'name="output_format"' in response.data
+    assert response.data.index(b'class="panel upload-panel"') < response.data.index(
+        b'id="youtube-panel"'
+    )
 
 
 def test_health_endpoint_checks_database():
