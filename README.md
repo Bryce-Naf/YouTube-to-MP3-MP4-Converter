@@ -25,7 +25,7 @@ duration; the filename extension alone is not trusted.
 - MP3 conversion requires an audio track.
 - Video-to-MP4 conversion creates an H.264/AAC MP4.
 - Audio-only-to-MP4 conversion creates a 1280x720 black background with AAC
-  audio.
+  audio and MPEG-4 Part 2 video.
 
 The upload and conversion request is synchronous and may take up to 30 minutes.
 
