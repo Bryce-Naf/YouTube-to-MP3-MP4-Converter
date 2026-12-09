@@ -60,7 +60,7 @@ def probe_media(path: Path) -> MediaInfo:
                 "-v",
                 "error",
                 "-show_entries",
-                "format=format_name,duration:stream=codec_type,duration",
+                "format=format_name,duration:stream=codec_type,duration:stream_disposition=attached_pic",
                 "-of",
                 "json",
                 "-protocol_whitelist",
@@ -87,7 +87,11 @@ def probe_media(path: Path) -> MediaInfo:
         stream_types = frozenset(
             stream.get("codec_type")
             for stream in streams
-            if stream.get("codec_type") in {"audio", "video"}
+            if stream.get("codec_type") == "audio"
+            or (
+                stream.get("codec_type") == "video"
+                and not stream.get("disposition", {}).get("attached_pic")
+            )
         )
         duration_value = format_info.get("duration")
         if duration_value is None:
@@ -181,15 +185,13 @@ def convert_media(
                     "1:a:0",
                     "-shortest",
                     "-c:v",
-                    "libx264",
-                    "-preset",
-                    "veryfast",
-                    "-tune",
-                    "stillimage",
+                    "mpeg4",
+                    "-q:v",
+                    "5",
                     "-pix_fmt",
                     "yuv420p",
                     "-tag:v",
-                    "avc1",
+                    "mp4v",
                 ]
             )
         command.extend(["-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-f", "mp4"])
